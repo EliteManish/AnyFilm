@@ -48,9 +48,6 @@
 -dontwarn kotlin.reflect.**
 
 # 9. Anti-Decompilation & Maximum Obfuscation
--repackageclasses ''
--allowaccessmodification
--overloadaggressively
 -renamesourcefileattribute SourceFile
 
 # Protect SecurityGuard from being stripped
