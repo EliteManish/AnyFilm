@@ -678,7 +678,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObsidianDark)
+            .background(EliteCinematicGradient)
     ) {
         Column(
             modifier = Modifier

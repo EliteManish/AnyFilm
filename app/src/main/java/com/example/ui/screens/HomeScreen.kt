@@ -128,7 +128,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(ObsidianDark)
+                .background(EliteCinematicGradient)
         ) {
             // Hero Slider/Banner Section (Auto-cycling Carousel)
             if (bannerMovies.isNotEmpty()) {

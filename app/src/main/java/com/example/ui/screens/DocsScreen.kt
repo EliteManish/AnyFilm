@@ -105,13 +105,13 @@ fun DocsScreen(viewModel: MovieViewModel, onClose: () -> Unit) {
                 )
             )
         },
-        containerColor = ObsidianDark
+        containerColor = EliteBaseDark
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(ObsidianDark)
+                .background(EliteCinematicGradient)
         ) {
             // Search Input Block
             OutlinedTextField(

@@ -69,7 +69,7 @@ fun SettingsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObsidianDark)
+            .background(EliteCinematicGradient)
             .padding(horizontal = 16.dp, vertical = 20.dp)
     ) {
         if (viewModel.isLoggedIn || !showLoginForm) {

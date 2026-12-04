@@ -47,6 +47,8 @@ import com.example.data.network.OttPlatform
 import com.example.data.network.TmdbOttService
 import com.example.ui.theme.CinematicRed
 import com.example.ui.theme.ObsidianDark
+import com.example.ui.theme.EliteDeepBg
+import com.example.ui.theme.EliteBaseDark
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import com.example.ui.viewmodel.MovieViewModel
@@ -172,8 +174,8 @@ fun OttHubScreen(
                 Brush.verticalGradient(
                     colors = listOf(
                         platform.bgGradientTop,
-                        ObsidianDark,
-                        Color.Black
+                        EliteDeepBg,
+                        EliteBaseDark
                     ),
                     startY = 0f,
                     endY = 1400f

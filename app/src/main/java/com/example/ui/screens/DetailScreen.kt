@@ -87,7 +87,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObsidianDark)
+            .background(EliteCinematicGradient)
     ) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             // Backdrop and poster cover

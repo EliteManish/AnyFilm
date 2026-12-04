@@ -82,16 +82,17 @@ fun ManageCategoriesScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = ObsidianDark
+                    containerColor = EliteBaseDark
                 )
             )
         },
-        containerColor = ObsidianDark
+        containerColor = EliteBaseDark
     ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .background(EliteCinematicGradient)
                 .padding(16.dp)
         ) {
             Text(
