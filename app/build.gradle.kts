@@ -15,11 +15,11 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.anyfilm.app"
+    applicationId = "com.eliteplex.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 12
-    versionName = "4.7"
+    versionCode = 600
+    versionName = "6.0.0"
   }
 
   val keystorePropertiesFile = rootProject.file("key.properties")

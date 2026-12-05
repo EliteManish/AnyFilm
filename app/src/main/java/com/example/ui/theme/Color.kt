@@ -16,16 +16,15 @@ val EliteSuccessGreen = Color(0xFF4ADE80)
 val EliteSurface = Color(0xFF1A120E)
 val EliteSurfaceVariant = Color(0xFF261A13)
 val EliteCardBg = Color(0xFF1F150F)
-val EliteBorder = Color(0x26A78BFA) // subtle purple glassmorphism border
+val EliteBorder = Color(0x26A78BFA)
 
-// Cinematic vertical ambient gradient: 180deg, #2B1D14 0%, #120D0A 35%, #09090B 100%
 val EliteCinematicGradient = Brush.verticalGradient(
     colors = listOf(ElitePrimaryBg, EliteDeepBg, EliteBaseDark),
     startY = 0.0f,
     endY = Float.POSITIVE_INFINITY
 )
 
-// Legacy compatibility mapping to ElitePlay Theme
+// Legacy compatibility
 val ObsidianDark = ElitePrimaryBg
 val ObsidianCard = EliteCardBg
 val CinematicRed = EliteBrandRed

@@ -584,7 +584,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
 
                     mergedChannels
                 } else if (selectedCountryCode == "AF") {
-                    // AnyFilm TV (1,088+ Global Channels: Sports, beIN, Movies, Kids, etc.)
+                    // ElitePlex TV (1,088+ Global Channels: Sports, beIN, Movies, Kids, etc.)
                     val urls = listOf(
                         "https://tv-api.isplay.my.id/api/v1/playlist.m3u",
                         "https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u"
@@ -599,7 +599,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                             val resp = liveHttpClient.newCall(req).execute()
                             if (resp.isSuccessful) {
                                 val body = resp.body?.string().orEmpty()
-                                val parsed = parseAnyFilmTvM3u(body)
+                                val parsed = parseElitePlexTvM3u(body)
                                 if (parsed.isNotEmpty()) {
                                     channelsList = parsed
                                     break
@@ -727,7 +727,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                     if (selectedCountryCode == "AF") {
                         AsyncImage(
                             model = appIcon ?: com.example.R.mipmap.ic_launcher_fg,
-                            contentDescription = "AnyFilm TV",
+                            contentDescription = "ElitePlex TV",
                             modifier = Modifier.size(16.dp).clip(CircleShape),
                             contentScale = ContentScale.Crop
                         )
@@ -1200,9 +1200,9 @@ fun SelectCountryDialog(
                     val rawList = adapter.fromJson(body) ?: emptyList()
 
                     // Build list with exact requested names:
-                    // 'AnyFilm TV' for ISTV 1088+ catalog, 'India' for in.m3u, and 'India Geo-Locked' for Jio TV
+                    // 'ElitePlex TV' for ISTV 1088+ catalog, 'India' for in.m3u, and 'India Geo-Locked' for Jio TV
                     val result = mutableListOf<CountryItem>()
-                    result.add(CountryItem(name = "AnyFilm TV", code = "AF", flag = "🎬"))
+                    result.add(CountryItem(name = "ElitePlex TV", code = "AF", flag = "🎬"))
                     rawList.forEach { c ->
                         if (c.code.equals("IN", ignoreCase = true)) {
                             result.add(CountryItem(name = "India", code = "IN", flag = "🇮🇳"))
@@ -1211,10 +1211,10 @@ fun SelectCountryDialog(
                             result.add(c)
                         }
                     }
-                    // Sort other countries alphabetically, keeping AnyFilm TV pinned at the top
-                    val anyFilmItem = result.first { it.code == "AF" }
+                    // Sort other countries alphabetically, keeping ElitePlex TV pinned at the top
+                    val ElitePlexItem = result.first { it.code == "AF" }
                     val othersSorted = result.filter { it.code != "AF" }.sortedBy { it.name }
-                    listOf(anyFilmItem) + othersSorted
+                    listOf(ElitePlexItem) + othersSorted
                 }
                 cachedCountries = list
                 countries = list
@@ -1305,7 +1305,7 @@ fun SelectCountryDialog(
                                     if (country.code == "AF") {
                                         AsyncImage(
                                             model = appIcon ?: com.example.R.mipmap.ic_launcher_fg,
-                                            contentDescription = "AnyFilm TV",
+                                            contentDescription = "ElitePlex TV",
                                             modifier = Modifier.size(24.dp).clip(CircleShape),
                                             contentScale = ContentScale.Crop
                                         )
@@ -2601,9 +2601,9 @@ fun UnifiedLiveTvPlayerDialog(
     }
 
 /**
- * M3U Parser for AnyFilm TV (1,088+ Global Channels) supporting ClearKey DRM, Pipe Headers, and EXTVLCOPT
+ * M3U Parser for ElitePlex TV (1,088+ Global Channels) supporting ClearKey DRM, Pipe Headers, and EXTVLCOPT
  */
-private fun parseAnyFilmTvM3u(content: String): List<UnifiedChannel> {
+private fun parseElitePlexTvM3u(content: String): List<UnifiedChannel> {
     val channels = mutableListOf<UnifiedChannel>()
     val lines = content.lines()
     var currentName = ""

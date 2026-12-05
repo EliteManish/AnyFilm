@@ -2,9 +2,15 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.style.TextAlign
+import com.example.ui.theme.ElitePrimaryBg
+import com.example.ui.theme.EliteDeepBg
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -128,7 +134,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(EliteCinematicGradient)
+                .background(ObsidianDark)
         ) {
             // Hero Slider/Banner Section (Auto-cycling Carousel)
             if (bannerMovies.isNotEmpty()) {
@@ -146,7 +152,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(420.dp)
+                            .height(460.dp)
                     ) {
                         androidx.compose.foundation.pager.HorizontalPager(
                             state = pagerState,
@@ -183,19 +189,18 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                     modifier = Modifier.fillMaxSize()
                                 )
 
-                                // Multi-stop gradient: soft top vignette + deep bottom fade
+                                // Vignette matching reference HTML
                                 Box(
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .background(
                                             Brush.verticalGradient(
                                                 colors = listOf(
-                                                    Color.Black.copy(alpha = 0.45f),
-                                                    Color.Transparent,
-                                                    Color.Transparent,
-                                                    ObsidianDark.copy(alpha = 0.5f),
-                                                    ObsidianDark.copy(alpha = 0.85f),
-                                                    ObsidianDark
+                                                    Color(0xFF09090B).copy(alpha = 0.25f),
+                                                    Color(0xFF09090B).copy(alpha = 0.04f),
+                                                    Color(0xFF120D0A).copy(alpha = 0.72f),
+                                                    ElitePrimaryBg.copy(alpha = 0.96f),
+                                                    EliteDeepBg
                                                 )
                                             )
                                         )
@@ -203,111 +208,110 @@ fun HomeScreen(viewModel: MovieViewModel) {
 
                                 Column(
                                     modifier = Modifier
-                                        .align(Alignment.BottomStart)
-                                        .padding(start = 16.dp, end = 16.dp, bottom = 18.dp)
+                                        .align(Alignment.BottomCenter)
+                                        .padding(horizontal = 16.dp, vertical = 16.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
-                                    // Metadata Row (Year & Rating, without distracting red badge)
-                                    val hasMetadata = !heroMovie.year.isNullOrBlank() || !heroMovie.rating.isNullOrBlank()
-                                    if (hasMetadata) {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                        ) {
-                                            if (!heroMovie.year.isNullOrBlank()) {
-                                                Text(
-                                                    text = heroMovie.year,
-                                                    fontSize = 12.sp,
-                                                    fontWeight = FontWeight.Medium,
-                                                    color = TextSecondary
-                                                )
-                                            }
-
-                                            if (!heroMovie.year.isNullOrBlank() && !heroMovie.rating.isNullOrBlank()) {
-                                                Text(text = "•", fontSize = 12.sp, color = TextSecondary)
-                                            }
-
-                                            if (!heroMovie.rating.isNullOrBlank()) {
-                                                Text(
-                                                    text = "★ ${heroMovie.rating}",
-                                                    fontSize = 12.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = Color(0xFFFFC107)
-                                                )
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.height(6.dp))
-                                    }
+                                    HeroBrandPill()
+                                    Spacer(modifier = Modifier.height(8.dp))
 
                                     // Hero Title
                                     Text(
                                         text = heroMovie.name,
-                                        fontSize = 26.sp,
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 30.sp,
+                                        fontWeight = FontWeight.Black,
                                         color = TextPrimary,
+                                        textAlign = TextAlign.Center,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
                                     )
+                                    Spacer(modifier = Modifier.height(8.dp))
 
-                                    // Genre Row
-                                    if (heroMovie.genres.isNotEmpty()) {
-                                        Spacer(modifier = Modifier.height(4.dp))
-                                        Text(
-                                            text = heroMovie.genres.joinToString(" • "),
-                                            fontSize = 13.sp,
-                                            color = TextSecondary,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
+                                    // Meta Row: Rating Ring, Year, Age Badge, HD
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        RatingRing(scoreStr = heroMovie.rating ?: "7.8")
+                                        if (!heroMovie.year.isNullOrBlank()) {
+                                            Text(text = "•", color = Color.White.copy(alpha = 0.45f))
+                                            Text(text = heroMovie.year, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                        }
+                                        Text(text = "•", color = Color.White.copy(alpha = 0.45f))
+                                        AgeBadge(text = if (page % 2 == 0) "TV-14" else "12A", color = Color(0xFFF97316))
+                                        Text(text = "•", color = Color.White.copy(alpha = 0.45f))
+                                        AgeBadge(text = "HD", color = Color(0xFFA78BFA))
                                     }
+
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    // Synopsis
+                                    val desc = heroMovie.description.ifBlank { null } ?: "Stream Indian cinema in Ultra HD on ElitePlay."
+                                    Text(
+                                        text = desc,
+                                        fontSize = 13.sp,
+                                        color = Color.White.copy(alpha = 0.86f),
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.widthIn(max = 500.dp)
+                                    )
 
                                     Spacer(modifier = Modifier.height(14.dp))
 
-                                    // Dual Action Buttons (Play + Watchlist)
+                                    // Dual Action Buttons (Play white pill + Details pill)
                                     Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        modifier = Modifier.widthIn(max = 400.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                                     ) {
-                                        // Primary Play Button
                                         Button(
                                             onClick = { viewModel.selectSubject(heroMovie) },
-                                            colors = ButtonDefaults.buttonColors(containerColor = CinematicRed),
-                                            shape = RoundedCornerShape(24.dp),
-                                            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp)
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .height(48.dp),
+                                            shape = RoundedCornerShape(999.dp),
+                                            colors = ButtonDefaults.buttonColors(containerColor = Color.White)
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Filled.PlayArrow,
                                                 contentDescription = "Play",
+                                                tint = Color(0xFF09090B),
                                                 modifier = Modifier.size(20.dp)
                                             )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Text("Play", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Text("Play", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color(0xFF09090B))
                                         }
 
-                                        // Secondary Watchlist Button
-                                        val isFav = favorites.any {
-                                            it.id == heroMovie.id || it.id == "moviebox_${heroMovie.id}" ||
-                                            it.id.removePrefix("moviebox_") == heroMovie.id.removePrefix("moviebox_")
-                                        }
                                         OutlinedButton(
-                                            onClick = { viewModel.toggleFavorite(heroMovie) },
-                                            shape = RoundedCornerShape(24.dp),
-                                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
+                                            onClick = { viewModel.selectSubject(heroMovie) },
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .height(48.dp),
+                                            shape = RoundedCornerShape(999.dp),
+                                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)),
                                             colors = ButtonDefaults.outlinedButtonColors(
-                                                containerColor = Color.White.copy(alpha = 0.12f),
+                                                containerColor = Color.White.copy(alpha = 0.14f),
                                                 contentColor = Color.White
-                                            ),
-                                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = if (isFav) Icons.Filled.Check else Icons.Filled.Add,
-                                                contentDescription = if (isFav) "In Watchlist" else "Add to Watchlist",
-                                                modifier = Modifier.size(18.dp)
                                             )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Text(
-                                                text = if (isFav) "In Watchlist" else "Watchlist",
-                                                fontWeight = FontWeight.SemiBold,
-                                                fontSize = 14.sp
+                                        ) {
+                                            Text("Details", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.height(14.dp))
+
+                                    // Indicator Dots
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        repeat(bannerMovies.size) { dotIdx ->
+                                            val isActive = dotIdx == page
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(if (isActive) 9.dp else 7.dp)
+                                                    .clip(androidx.compose.foundation.shape.CircleShape)
+                                                    .background(if (isActive) Color.White else Color.White.copy(alpha = 0.28f))
                                             )
                                         }
                                     }
@@ -771,6 +775,86 @@ fun AllCatalogScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun RatingRing(scoreStr: String?) {
+    val score = scoreStr?.toFloatOrNull() ?: 7.5f
+    val sweepAngle = (score / 10f) * 360f
+    val ringColor = if (score >= 7.0f) Color(0xFF4ADE80) else Color(0xFFFACC15)
+
+    Box(
+        modifier = Modifier.size(34.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.size(34.dp)) {
+            drawCircle(
+                color = Color.White.copy(alpha = 0.16f),
+                radius = size.minDimension / 2f,
+                style = Stroke(width = 2.8f.dp.toPx())
+            )
+            drawArc(
+                color = ringColor,
+                startAngle = -90f,
+                sweepAngle = sweepAngle,
+                useCenter = false,
+                style = Stroke(
+                    width = 2.8f.dp.toPx(),
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                )
+            )
+        }
+        Text(
+            text = "%.1f".format(score),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = Color.White
+        )
+    }
+}
+
+@Composable
+fun HeroBrandPill() {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(Color(0xFFA78BFA).copy(alpha = 0.14f))
+            .border(1.dp, Color(0xFFA78BFA).copy(alpha = 0.35f), RoundedCornerShape(999.dp))
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(6.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(Color(0xFF4ADE80))
+        )
+        Text(
+            text = "ELITEPLAY ORIGINAL",
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp,
+            color = Color(0xFFA78BFA)
+        )
+    }
+}
+
+@Composable
+fun AgeBadge(text: String, color: Color) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(5.dp))
+            .background(color)
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    ) {
+        Text(
+            text = text,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White
+        )
     }
 }
 

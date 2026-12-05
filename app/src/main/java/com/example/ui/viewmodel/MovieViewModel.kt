@@ -665,7 +665,7 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
                         val finalUrl = if (targetUrl.contains("jsdelivr")) "$targetUrl?t=${System.currentTimeMillis()}" else targetUrl
                         val request = okhttp3.Request.Builder()
                             .url(finalUrl)
-                            .header("User-Agent", "AnyFilmApp")
+                            .header("User-Agent", "ElitePlexApp")
                             .header("Cache-Control", "no-cache")
                             .build()
 
@@ -777,7 +777,7 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
 
                 val request = okhttp3.Request.Builder()
                     .url(downloadUrl)
-                    .header("User-Agent", "AnyFilmApp")
+                    .header("User-Agent", "ElitePlexApp")
                     .build()
 
                 val response = client.newCall(request).execute()
@@ -893,9 +893,9 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 val app = getApplication<android.app.Application>()
                 val candidateDirs = listOfNotNull(
-                    java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES), "AnyFilm"),
-                    app.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { java.io.File(it, "AnyFilm") },
-                    java.io.File(app.filesDir, "AnyFilm"),
+                    java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES), "ElitePlex"),
+                    app.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { java.io.File(it, "ElitePlex") },
+                    java.io.File(app.filesDir, "ElitePlex"),
                     java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES), "Genga World")
                 )
                 val files = candidateDirs
@@ -2404,10 +2404,10 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun getDownloadStorageDir(context: android.content.Context): java.io.File {
-        // 1. Try public external Movies/AnyFilm if writable (for older Android or when permitted)
+        // 1. Try public external Movies/ElitePlex if writable (for older Android or when permitted)
         try {
             val pubBase = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES)
-            val pubDir = java.io.File(pubBase, "AnyFilm")
+            val pubDir = java.io.File(pubBase, "ElitePlex")
             if (pubDir.exists() || pubDir.mkdirs()) {
                 val test = java.io.File(pubDir, ".test_${System.currentTimeMillis()}")
                 if (test.createNewFile()) {
@@ -2417,11 +2417,11 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
             }
         } catch (_: Throwable) {}
 
-        // 2. App-specific external Movies/AnyFilm (Always 100% permitted without permissions on Android 10-15)
+        // 2. App-specific external Movies/ElitePlex (Always 100% permitted without permissions on Android 10-15)
         try {
             val appExt = context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)
             if (appExt != null) {
-                val appDir = java.io.File(appExt, "AnyFilm")
+                val appDir = java.io.File(appExt, "ElitePlex")
                 if (appDir.exists() || appDir.mkdirs()) {
                     return appDir
                 }
@@ -2429,7 +2429,7 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
         } catch (_: Throwable) {}
 
         // 3. Fallback to app internal files dir
-        val internalDir = java.io.File(context.filesDir, "AnyFilm")
+        val internalDir = java.io.File(context.filesDir, "ElitePlex")
         if (!internalDir.exists()) internalDir.mkdirs()
         return internalDir
     }
@@ -2729,8 +2729,8 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
         val safeShowName = subject.name.trim().replace(Regex("[^a-zA-Z0-9.-]"), "_")
         val cleanTitle = safeTitle.replace(Regex("[^a-zA-Z0-9.-]"), "_")
 
-        val baseAnyFilmDir = getDownloadStorageDir(context)
-        val showDir = java.io.File(baseAnyFilmDir, safeShowName)
+        val baseElitePlexDir = getDownloadStorageDir(context)
+        val showDir = java.io.File(baseElitePlexDir, safeShowName)
         if (!showDir.exists()) showDir.mkdirs()
 
         val epDir = java.io.File(showDir, cleanTitle)

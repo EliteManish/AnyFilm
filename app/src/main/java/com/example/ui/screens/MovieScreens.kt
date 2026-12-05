@@ -136,8 +136,8 @@ fun downloadVideo(
         val safeShowPrefix = safeShowName.replace(Regex("[^a-zA-Z0-9.-]"), "_")
 
         val moviesDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES)
-        val anyFilmDir = java.io.File(moviesDir, "AnyFilm")
-        val showDir = java.io.File(anyFilmDir, safeShowPrefix)
+        val ElitePlexDir = java.io.File(moviesDir, "ElitePlex")
+        val showDir = java.io.File(ElitePlexDir, safeShowPrefix)
         if (!showDir.exists()) showDir.mkdirs()
         val epDir = java.io.File(showDir, safeTitle)
         if (!epDir.exists()) epDir.mkdirs()
@@ -269,7 +269,7 @@ fun downloadVideo(
         request.setTitle(title)
         request.setDescription("Downloading...")
         request.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-        request.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_MOVIES, "AnyFilm/$safeShowPrefix/$safeTitle/$fileName")
+        request.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_MOVIES, "ElitePlex/$safeShowPrefix/$safeTitle/$fileName")
         manager.enqueue(request)
         if (showToast) {
             postToast("Download started...")
@@ -511,7 +511,7 @@ fun SplashScreen(
             // Standalone App Logo sitting cleanly on dark background
             androidx.compose.foundation.Image(
                 painter = painterResource(id = R.drawable.ic_popup_logo),
-                contentDescription = "AnyFilm Logo",
+                contentDescription = "ElitePlex Logo",
                 modifier = Modifier.size(110.dp)
             )
 
@@ -750,7 +750,7 @@ fun LockoutScreen(viewModel: MovieViewModel) {
 @Composable
 fun TelegramJoinDialog(
     onDismiss: () -> Unit,
-    telegramUrl: String = "https://t.me/AnyFilmOfficial"
+    telegramUrl: String = "https://t.me/ElitePlex"
 ) {
     val context = LocalContext.current
 
@@ -780,7 +780,7 @@ fun TelegramJoinDialog(
                 // App Logo sitting cleanly on dark background
                 Image(
                     painter = painterResource(id = R.drawable.ic_popup_logo),
-                    contentDescription = "AnyFilm Logo",
+                    contentDescription = "ElitePlex Logo",
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(76.dp)
                 )
@@ -903,7 +903,7 @@ fun ForceUpdateFullScreen(
             // Standalone App Logo sitting cleanly on dark background
             Image(
                 painter = painterResource(id = R.drawable.ic_popup_logo),
-                contentDescription = "AnyFilm",
+                contentDescription = "ElitePlex",
                 modifier = Modifier.size(100.dp)
             )
 
@@ -1480,7 +1480,7 @@ fun MainContent(viewModel: MovieViewModel) {
                     prefs.edit().putLong("last_telegram_prompt_timestamp", System.currentTimeMillis()).apply()
                     showTelegramDialog = false
                 },
-                telegramUrl = "https://t.me/AnyFilmOfficial"
+                telegramUrl = "https://t.me/ElitePlex"
             )
         }
     }
@@ -6634,9 +6634,9 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                 }
 
                 val candidateDirs = listOfNotNull(
-                    java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES), "AnyFilm"),
-                    context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { java.io.File(it, "AnyFilm") },
-                    java.io.File(context.filesDir, "AnyFilm"),
+                    java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES), "ElitePlex"),
+                    context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { java.io.File(it, "ElitePlex") },
+                    java.io.File(context.filesDir, "ElitePlex"),
                     java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES), "Genga World")
                 )
                 val scanned = candidateDirs
@@ -6715,9 +6715,9 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                             Text("Downloading...", color = CinematicRed, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
                         }
                         items(activeDownloads) { active ->
-                            val anyFilmDir = remember {
+                            val ElitePlexDir = remember {
                                 val base = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES)
-                                val primary = java.io.File(base, "AnyFilm")
+                                val primary = java.io.File(base, "ElitePlex")
                                 if (primary.exists()) primary else java.io.File(base, "Genga World")
                             }
                             val safeActiveTitle = remember(active.title) { active.title.replace(Regex("[^a-zA-Z0-9.-]"), "_") }
@@ -6727,9 +6727,9 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                             }
                             val activePosterFile = remember(active.title) {
                                 val searchDirs = mutableListOf<java.io.File>()
-                                searchDirs.add(anyFilmDir)
-                                context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { searchDirs.add(java.io.File(it, "AnyFilm")) }
-                                searchDirs.add(java.io.File(context.filesDir, "AnyFilm"))
+                                searchDirs.add(ElitePlexDir)
+                                context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { searchDirs.add(java.io.File(it, "ElitePlex")) }
+                                searchDirs.add(java.io.File(context.filesDir, "ElitePlex"))
 
                                 val extensions = listOf("jpg", "webp", "png", "jpeg")
                                 for (d in searchDirs.distinct()) {
@@ -6869,9 +6869,9 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                         items(groupedFiles.keys.toList()) { showName ->
                             val filesForShow = groupedFiles[showName] ?: emptyList()
                             val isExpanded = expandedShows.contains(showName)
-                            val anyFilmDir = remember {
+                            val ElitePlexDir = remember {
                                 val base = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MOVIES)
-                                val primary = java.io.File(base, "AnyFilm")
+                                val primary = java.io.File(base, "ElitePlex")
                                 if (primary.exists()) primary else java.io.File(base, "Genga World")
                             }
                             val safeShowPrefix = remember(showName) { showName.replace(Regex("[^a-zA-Z0-9.-]"), "_") }
@@ -6880,10 +6880,10 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                 val searchDirs = mutableListOf<java.io.File>()
                                 filesForShow.firstOrNull()?.parentFile?.let { searchDirs.add(it) }
                                 filesForShow.firstOrNull()?.parentFile?.parentFile?.let { searchDirs.add(it) }
-                                searchDirs.add(anyFilmDir)
-                                java.io.File(anyFilmDir, safeShowPrefix).let { if (it.exists()) searchDirs.add(it) }
-                                context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { searchDirs.add(java.io.File(it, "AnyFilm")) }
-                                searchDirs.add(java.io.File(context.filesDir, "AnyFilm"))
+                                searchDirs.add(ElitePlexDir)
+                                java.io.File(ElitePlexDir, safeShowPrefix).let { if (it.exists()) searchDirs.add(it) }
+                                context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)?.let { searchDirs.add(java.io.File(it, "ElitePlex")) }
+                                searchDirs.add(java.io.File(context.filesDir, "ElitePlex"))
 
                                 val extensions = listOf("jpg", "webp", "png", "jpeg")
 
@@ -6978,7 +6978,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                             }
                                             r.release()
                                             if (bmp != null) {
-                                                val targetShowDir = firstVid.parentFile?.parentFile ?: firstVid.parentFile ?: java.io.File(anyFilmDir, safeShowPrefix)
+                                                val targetShowDir = firstVid.parentFile?.parentFile ?: firstVid.parentFile ?: java.io.File(ElitePlexDir, safeShowPrefix)
                                                 if (!targetShowDir.exists()) targetShowDir.mkdirs()
                                                 try {
                                                     val saveFile = java.io.File(targetShowDir, "poster.jpg")
@@ -6997,7 +6997,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                             LaunchedEffect(matchedPosterUrl, posterFile) {
                                 if (posterFile == null && !matchedPosterUrl.isNullOrBlank()) {
                                     val targetShowDir = filesForShow.firstOrNull()?.parentFile?.parentFile
-                                        ?: java.io.File(anyFilmDir, safeShowPrefix)
+                                        ?: java.io.File(ElitePlexDir, safeShowPrefix)
                                     if (!targetShowDir.exists()) targetShowDir.mkdirs()
                                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                                         try {
@@ -7131,9 +7131,9 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                                         showMenuExpanded = false
                                                         coroutineScope.launch(kotlinx.coroutines.Dispatchers.IO) {
                                                             filesForShow.forEach { f -> f.delete() }
-                                                            val showPoster = java.io.File(anyFilmDir, "$safeShowPrefix.jpg")
+                                                            val showPoster = java.io.File(ElitePlexDir, "$safeShowPrefix.jpg")
                                                             if (showPoster.exists()) showPoster.delete()
-                                                            anyFilmDir.listFiles()?.filter { it.extension.equals("jpg", ignoreCase = true) && it.nameWithoutExtension.startsWith(safeShowPrefix) }?.forEach { it.delete() }
+                                                            ElitePlexDir.listFiles()?.filter { it.extension.equals("jpg", ignoreCase = true) && it.nameWithoutExtension.startsWith(safeShowPrefix) }?.forEach { it.delete() }
                                                             PosterDownloadTracker.markFailed(safeShowPrefix)
                                                             viewModel.scanDownloadedFiles()
                                                         }
@@ -7154,11 +7154,11 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                             iconSize = 20.dp,
                                             onDelete = {
                                                 coroutineScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                                                    val singlePoster = java.io.File(anyFilmDir, "${singleFile.nameWithoutExtension}.jpg")
+                                                    val singlePoster = java.io.File(ElitePlexDir, "${singleFile.nameWithoutExtension}.jpg")
                                                     if (singlePoster.exists()) singlePoster.delete()
-                                                    val showPoster = java.io.File(anyFilmDir, "$safeShowPrefix.jpg")
+                                                    val showPoster = java.io.File(ElitePlexDir, "$safeShowPrefix.jpg")
                                                     if (showPoster.exists()) showPoster.delete()
-                                                    anyFilmDir.listFiles()?.filter { it.extension.equals("jpg", ignoreCase = true) && it.nameWithoutExtension.startsWith(safeShowPrefix) }?.forEach { it.delete() }
+                                                    ElitePlexDir.listFiles()?.filter { it.extension.equals("jpg", ignoreCase = true) && it.nameWithoutExtension.startsWith(safeShowPrefix) }?.forEach { it.delete() }
                                                     PosterDownloadTracker.markFailed(safeShowPrefix)
                                                     singleFile.delete()
                                                     viewModel.scanDownloadedFiles()
@@ -7195,11 +7195,11 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                                         coroutineScope.launch(kotlinx.coroutines.Dispatchers.IO) {
                                                             if (filesForShow.size <= 1) {
                                                                 // Last episode remaining: clean up posters
-                                                                val epPoster = java.io.File(anyFilmDir, "${file.nameWithoutExtension}.jpg")
+                                                                val epPoster = java.io.File(ElitePlexDir, "${file.nameWithoutExtension}.jpg")
                                                                 if (epPoster.exists()) epPoster.delete()
-                                                                val showPoster = java.io.File(anyFilmDir, "$safeShowPrefix.jpg")
+                                                                val showPoster = java.io.File(ElitePlexDir, "$safeShowPrefix.jpg")
                                                                 if (showPoster.exists()) showPoster.delete()
-                                                                anyFilmDir.listFiles()?.filter { it.extension.equals("jpg", ignoreCase = true) && it.nameWithoutExtension.startsWith(safeShowPrefix) }?.forEach { it.delete() }
+                                                                ElitePlexDir.listFiles()?.filter { it.extension.equals("jpg", ignoreCase = true) && it.nameWithoutExtension.startsWith(safeShowPrefix) }?.forEach { it.delete() }
                                                                 PosterDownloadTracker.markFailed(safeShowPrefix)
                                                             }
                                                             // When multiple episodes exist, ONLY delete the video file, preserving posters for the remaining episodes
@@ -7269,7 +7269,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                         modifier = Modifier.padding(top = 2.dp, bottom = 16.dp)
                     )
 
-                    // 1. AnyFilm Internal Player
+                    // 1. ElitePlex Internal Player
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -7285,7 +7285,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                         if (appIcon != null) {
                             AsyncImage(
                                 model = appIcon,
-                                contentDescription = "AnyFilm",
+                                contentDescription = "ElitePlex",
                                 modifier = Modifier
                                     .size(46.dp)
                                     .clip(RoundedCornerShape(10.dp)),
@@ -7305,7 +7305,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = "AnyFilm Player",
+                                    text = "ElitePlex Player",
                                     color = TextPrimary,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold

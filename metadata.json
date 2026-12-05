@@ -1,6 +1,6 @@
 {
-  "name": "AnyFilm",
-  "description": "Streaming and Movie App imported from GitHub",
+  "name": "ElitePlex",
+  "description": "ElitePlex Streaming and Movie App",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
